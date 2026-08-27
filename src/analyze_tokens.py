@@ -57,8 +57,17 @@ def merge_deck_tokens(decks: list[DeckTokens]) -> DesignTokens:
     )
 
 
+_CURATED_KEYS = ("type_roles", "backgrounds", "stats_slide")
+
+
 def write_tokens(tokens: DesignTokens) -> None:
     config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     out_path = config.OUTPUT_DIR / "tokens.json"
+    data = asdict(tokens)
+    if out_path.exists():
+        existing = json.loads(out_path.read_text())
+        for key in _CURATED_KEYS:
+            if existing.get(key):
+                data[key] = existing[key]
     with out_path.open("w") as f:
-        json.dump(asdict(tokens), f, indent=2)
+        json.dump(data, f, indent=2)

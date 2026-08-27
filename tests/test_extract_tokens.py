@@ -172,6 +172,37 @@ def test_merge_deck_tokens_prefers_observed_over_theme():
     assert [t.name for t in merged.type_scale] == ["IBM Plex Sans"]
 
 
+def test_write_tokens_preserves_curated_sections_across_reruns(tmp_path, monkeypatch):
+    output_dir = tmp_path / "design-system"
+    monkeypatch.setattr(config, "OUTPUT_DIR", output_dir)
+
+    curated = DesignTokens(
+        palette=[ColorToken(hex="#111111", frequency=1)],
+        type_scale=[],
+        generated_from=["v1.pptx"],
+        type_roles={"heading": "Archivo"},
+        backgrounds={"cover_section": "#FFFFFF"},
+        stats_slide={"background": "#F2F4F5"},
+    )
+    write_tokens(curated)
+
+    # A later pipeline re-run (e.g. after adding more source decks) builds
+    # a fresh DesignTokens with no knowledge of the curated sections.
+    rerun = DesignTokens(
+        palette=[ColorToken(hex="#222222", frequency=1)],
+        type_scale=[],
+        generated_from=["v1.pptx", "v2.pptx"],
+    )
+    write_tokens(rerun)
+
+    written = json.loads((output_dir / "tokens.json").read_text())
+    assert written["generated_from"] == ["v1.pptx", "v2.pptx"]
+    assert written["palette"][0]["hex"] == "#222222"
+    assert written["type_roles"] == {"heading": "Archivo"}
+    assert written["backgrounds"] == {"cover_section": "#FFFFFF"}
+    assert written["stats_slide"] == {"background": "#F2F4F5"}
+
+
 def test_extract_all_raises_without_source_decks(tmp_path, monkeypatch):
     monkeypatch.setattr(config, "SOURCE_DIR", tmp_path)
 
