@@ -74,13 +74,15 @@ PowerPoint (`.pptx`) file.
       run-level colors/fonts per deck
 - [x] Implement `src/analyze_tokens.py`: merge per-deck extractions into a
       single weighted palette + type scale
-- [ ] Run the extraction, review `design-system/tokens.json`, and give
-      explicit like/dislike feedback to refine it — extraction has run
-      and produced a first draft; awaiting like/dislike feedback
-- [ ] Generate the first batch of brand images (icons/textures/chart
-      styling) into `assets/generated/`
-- [ ] Build `design-system/reference-canvas.dc.html` from the finalized
+- [x] Run the extraction, review `design-system/tokens.json`, and give
+      explicit like/dislike feedback to refine it — refined toward an
+      institutional/CINEA register per feedback (light backgrounds,
+      unified type roles, sober stats treatment)
+- [x] Generate the first batch of brand images (icons/textures/chart
+      styling) into `assets/generated/` — 6 icons, 1 wave/ripple
+      texture, 1 categorical chart color sequence
+- [x] Build `design-system/reference-canvas.dc.html` from the finalized
       tokens
-- [ ] Write `design-system/style-guide.md` summarizing the system
+- [x] Write `design-system/style-guide.md` summarizing the system
 - [ ] Use `design-system/` as the input brief for the next Claude Design
       session; export the finished canvas to `.pptx` via the `pptx` skill

@@ -1,7 +1,275 @@
-<!--
-  Reference Claude Design artboard — not yet generated.
-  Once design-system/tokens.json is finalized, replace this file with a
-  .dc.html artboard that visually shows the palette swatches, type
-  scale, and sample imagery from assets/generated/, so a new Claude
-  Design session can use it as a one-glance brand reference.
--->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <style>
+    :root {
+      --charcoal: #2B3033;
+      --dark-teal: #044154;
+      --teal: #3E8DA8;
+      --slate: #565E63;
+      --off-white: #F2F4F5;
+      --green: #3F8F6B;
+      --rust: #C4553D;
+      --gold: #F2B45C;
+      --navy: #022C3A;
+      --pale-blue: #A9C4CE;
+      --deep-green: #2F7355;
+      --deep-rust: #A63D28;
+      --white: #FFFFFF;
+      --hairline: #D8DBDD;
+    }
+    body {
+      margin: 0;
+      background: var(--white);
+      color: var(--charcoal);
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+    }
+    a { color: var(--dark-teal); }
+    a:hover { color: var(--teal); }
+    h1, h2 {
+      font-family: "Archivo", Arial, sans-serif;
+      font-weight: 800;
+      margin: 0;
+    }
+    .label {
+      font-family: "IBM Plex Sans", Arial, sans-serif;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+  </style>
+</helmet>
+
+<div style="max-width: 1180px; margin: 0 auto; padding: 56px 40px 80px; display: flex; flex-direction: column; gap: 56px;">
+
+  <!-- Header -->
+  <div style="display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--hairline); padding-bottom: 32px;">
+    <div class="label" style="font-size: 12px; color: var(--dark-teal);">LIFE IP AZORES NATURA · DESIGN SYSTEM</div>
+    <h1 style="font-size: 34px; color: var(--charcoal);">Reference Sheet</h1>
+    <div style="font-size: 14px; color: var(--slate); max-width: 720px; line-height: 1.5;">
+      Extracted from Day_1_Presentation_Redesign_20260827_Light.pptx, refined toward
+      an institutional, photography-forward, scientifically credible register — see
+      <code>design-system/tokens.json</code> and <code>design-system/style-guide.md</code>
+      for the full data and rationale. EU emblem, LIFE logo, Natura 2000 logo, and
+      funding-attribution text are handled manually and are not part of this system.
+    </div>
+  </div>
+
+  <!-- Color palette -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-size: 22px;">Color Palette</h2>
+
+    <div class="label" style="font-size: 11px; color: var(--slate);">Backgrounds &amp; Text</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 84px; background: var(--white); border-bottom: 1px solid var(--hairline);"></div>
+        <div style="padding: 12px 14px;">
+          <div style="font-weight: 600; font-size: 13px;">White</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#FFFFFF · cover / content bg</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 84px; background: var(--off-white); border-bottom: 1px solid var(--hairline);"></div>
+        <div style="padding: 12px 14px;">
+          <div style="font-weight: 600; font-size: 13px;">Off-White</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#F2F4F5 · stats bg</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 84px; background: var(--charcoal);"></div>
+        <div style="padding: 12px 14px;">
+          <div style="font-weight: 600; font-size: 13px;">Charcoal</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#2B3033 · primary text</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 84px; background: var(--slate);"></div>
+        <div style="padding: 12px 14px;">
+          <div style="font-weight: 600; font-size: 13px;">Slate</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#565E63 · muted text</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label" style="font-size: 11px; color: var(--slate); margin-top: 8px;">Accent — large use (dark enough for light backgrounds)</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 68px; background: var(--dark-teal);"></div>
+        <div style="padding: 10px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Dark Teal</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#044154</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 68px; background: var(--deep-green);"></div>
+        <div style="padding: 10px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Deep Green</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#2F7355</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 68px; background: var(--deep-rust);"></div>
+        <div style="padding: 10px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Deep Rust</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#A63D28</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 68px; background: var(--navy);"></div>
+        <div style="padding: 10px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Navy</div>
+          <div class="label" style="font-size: 10px; color: var(--slate);">#022C3A</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="label" style="font-size: 11px; color: var(--slate); margin-top: 8px;">Accent — small use only (icons, chips, dots — not large text)</div>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;">
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 56px; background: var(--teal);"></div>
+        <div style="padding: 8px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Teal — #3E8DA8</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 56px; background: var(--green);"></div>
+        <div style="padding: 8px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Green — #3F8F6B</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 56px; background: var(--rust);"></div>
+        <div style="padding: 8px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Rust — #C4553D</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden;">
+        <div style="height: 56px; background: var(--gold);"></div>
+        <div style="padding: 8px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Gold — #F2B45C</div>
+        </div>
+      </div>
+      <div class="card" style="overflow: hidden; grid-column: span 1;">
+        <div style="height: 56px; background: var(--pale-blue);"></div>
+        <div style="padding: 8px 14px;">
+          <div style="font-weight: 600; font-size: 12px;">Pale Blue — #A9C4CE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Typography -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-size: 22px;">Typography</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+      <div class="card" style="padding: 24px;">
+        <div style="font-family: 'Archivo', Arial, sans-serif; font-weight: 800; font-size: 52px; line-height: 1;">Aa</div>
+        <div style="font-weight: 600; font-size: 15px; margin-top: 16px;">Archivo Bold</div>
+        <div class="label" style="font-size: 10px; color: var(--teal); margin-top: 4px;">Heading</div>
+        <div style="font-size: 12px; color: var(--slate); margin-top: 10px; line-height: 1.5;">Slide titles, big display statements.</div>
+      </div>
+      <div class="card" style="padding: 24px;">
+        <div style="font-family: 'IBM Plex Sans', Arial, sans-serif; font-weight: 400; font-size: 22px;">The quick brown fox jumps.</div>
+        <div style="font-weight: 600; font-size: 15px; margin-top: 16px;">IBM Plex Sans</div>
+        <div class="label" style="font-size: 10px; color: var(--teal); margin-top: 4px;">Body</div>
+        <div style="font-size: 12px; color: var(--slate); margin-top: 10px; line-height: 1.5;">Paragraph text, descriptions.</div>
+      </div>
+      <div class="card" style="padding: 24px;">
+        <div class="label" style="font-family: 'IBM Plex Sans', Arial, sans-serif; font-weight: 500; font-size: 18px; letter-spacing: 0.02em; text-transform: none;">Budget · 19 087 522 €</div>
+        <div style="font-weight: 600; font-size: 15px; margin-top: 16px;">IBM Plex Sans Medium</div>
+        <div class="label" style="font-size: 10px; color: var(--teal); margin-top: 4px;">Labels / Data</div>
+        <div style="font-size: 12px; color: var(--slate); margin-top: 10px; line-height: 1.5;">Uppercase eyebrows, data callouts, captions. Replaces IBM Plex Mono.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Background usage -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-size: 22px;">Background Usage</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+      <div class="card" style="padding: 20px; background: var(--white); border: 1px solid var(--hairline);">
+        <div style="font-weight: 600; font-size: 14px;">Cover / Section</div>
+        <div class="label" style="font-size: 10px; color: var(--slate); margin-top: 4px;">#FFFFFF</div>
+      </div>
+      <div class="card" style="padding: 20px; background: var(--white); border: 1px solid var(--hairline);">
+        <div style="font-weight: 600; font-size: 14px;">Content</div>
+        <div class="label" style="font-size: 10px; color: var(--slate); margin-top: 4px;">#FFFFFF</div>
+      </div>
+      <div class="card" style="padding: 20px; background: var(--off-white); border: 1px solid var(--hairline);">
+        <div style="font-weight: 600; font-size: 14px;">Stats / Metrics</div>
+        <div class="label" style="font-size: 10px; color: var(--slate); margin-top: 4px;">#F2F4F5</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generated imagery -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <h2 style="font-size: 22px;">Generated Imagery</h2>
+
+    <div class="label" style="font-size: 11px; color: var(--slate);">Icons — assets/generated/icons/</div>
+    <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--dark-teal); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-species.svg" alt="Species icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Species</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--teal); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-marine.svg" alt="Marine icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Marine</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--deep-green); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-site.svg" alt="Site icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Site</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--deep-rust); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-data.svg" alt="Data icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Data</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--slate); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-budget.svg" alt="Budget icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Budget</div>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px;">
+        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--dark-teal); display: flex; align-items: center; justify-content: center;">
+          <img src="../assets/generated/icons/icon-report.svg" alt="Report icon" style="width: 30px; height: 30px; filter: invert(1);" />
+        </div>
+        <div style="font-size: 11px; color: var(--slate); text-align: center;">Report</div>
+      </div>
+    </div>
+
+    <div class="label" style="font-size: 11px; color: var(--slate); margin-top: 8px;">Texture — assets/generated/textures/wave-ripple-tile.svg</div>
+    <div class="card" style="overflow: hidden; border: 1px solid var(--hairline);">
+      <img src="../assets/generated/textures/wave-ripple-swatch.svg" alt="Wave ripple texture swatch" style="display: block; width: 100%; height: auto;" />
+    </div>
+
+    <div class="label" style="font-size: 11px; color: var(--slate); margin-top: 8px;">Chart color sequence — assets/generated/charts/categorical-sequence.svg</div>
+    <div class="card" style="padding: 20px; border: 1px solid var(--hairline);">
+      <img src="../assets/generated/charts/categorical-sequence.svg" alt="Categorical chart color sequence" style="display: block; width: 100%; height: auto; max-width: 600px;" />
+    </div>
+  </div>
+
+</div>
+</x-dc>
+</body>
+</html>

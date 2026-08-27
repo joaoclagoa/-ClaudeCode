@@ -1,0 +1,38 @@
+<!-- Recommended categorical color order for charts/diagrams, drawn only from
+     the extracted palette (design-system/tokens.json). Use swatches 1-4
+     first — they're dark enough to pair with light gridlines/labels and
+     read as sober reporting figures. Swatches 5-6 (Teal, Gold) are for a
+     5th/6th category only; don't lead a chart with them (see the contrast
+     note in design-system/style-guide.md). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 90" width="600" height="90" font-family="IBM Plex Sans, Arial, sans-serif">
+  <g>
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#044154" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">1 · Dark Teal</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#044154</text>
+  </g>
+  <g transform="translate(102,0)">
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#2F7355" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">2 · Deep Green</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#2F7355</text>
+  </g>
+  <g transform="translate(204,0)">
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#A63D28" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">3 · Deep Rust</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#A63D28</text>
+  </g>
+  <g transform="translate(306,0)">
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#565E63" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">4 · Slate</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#565E63</text>
+  </g>
+  <g transform="translate(408,0)">
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#3E8DA8" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">5 · Teal</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#3E8DA8</text>
+  </g>
+  <g transform="translate(510,0)">
+    <rect x="0" y="0" width="90" height="48" rx="6" fill="#F2B45C" />
+    <text x="0" y="66" font-size="11" fill="#2B3033">6 · Gold</text>
+    <text x="0" y="80" font-size="10" fill="#565E63">#F2B45C</text>
+  </g>
+</svg>
