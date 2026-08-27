@@ -72,6 +72,7 @@ design-system/
   style-guide.md              human-readable style guide (output)
   reference-canvas.dc.html    Claude Design reference artboard (output)
 assets/generated/            generated icons/textures/chart styling
+output/                      review decks (e.g. token mockups) for visual sign-off
 tests/
   test_extract_tokens.py     smoke test
 ```
