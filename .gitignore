@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Env
+.env
+
+# Source decks are input material, not code — keep them out of git
+# history by default. Remove this line if you want decks tracked.
+decks/source/*.pptx
