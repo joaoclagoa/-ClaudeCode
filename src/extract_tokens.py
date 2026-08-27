@@ -1,8 +1,10 @@
 """Extract raw design tokens from a single .pptx deck.
 
-Reads theme colors/fonts first; falls back to scanning shape/run-level
-colors and fonts for decks without a clean theme. See ARCHITECTURE.md >
-Data Flows > Extraction.
+Reads both the theme's color/font scheme and the actually-applied
+shape/run-level colors and fonts; analyze_tokens.py prefers the observed
+values, since many decks leave the theme at its unused template default
+and set every color/font directly. See ARCHITECTURE.md > Data Flows >
+Extraction.
 """
 
 from collections import Counter
@@ -32,6 +34,13 @@ _CLR_SCHEME_TAGS = [
     "accent5",
     "accent6",
 ]
+
+# Real-world decks (esp. ones authored outside PowerPoint's theme system)
+# often leave the theme's color/font scheme at its unused template default
+# and set every color/font directly on runs instead. A run's explicit size
+# is a simple, reliable signal for heading vs. body role when there's no
+# title placeholder to ask.
+_HEADING_SIZE_PT_THRESHOLD = 24
 
 
 def _theme_xml(prs: Presentation) -> etree._Element:
@@ -76,17 +85,22 @@ def extract_theme_fonts(prs: Presentation) -> list[FontToken]:
 
 
 def _iter_runs(prs: Presentation):
-    """Yield (run, is_title) for every text run in every slide."""
+    """Yield (run, is_heading) for every text run in every slide."""
     for slide in prs.slides:
         title = slide.shapes.title
         for shape in slide.shapes:
             if not shape.has_text_frame:
                 continue
-            is_title = title is not None and shape == title
+            is_title_shape = title is not None and shape == title
             for paragraph in shape.text_frame.paragraphs:
                 for run in paragraph.runs:
-                    if run.text.strip():
-                        yield run, is_title
+                    if not run.text.strip():
+                        continue
+                    is_heading = is_title_shape or (
+                        run.font.size is not None
+                        and run.font.size.pt >= _HEADING_SIZE_PT_THRESHOLD
+                    )
+                    yield run, is_heading
 
 
 def extract_observed_colors(prs: Presentation) -> list[ColorToken]:
@@ -100,10 +114,10 @@ def extract_observed_colors(prs: Presentation) -> list[ColorToken]:
 
 def extract_observed_fonts(prs: Presentation) -> list[FontToken]:
     counts: Counter[tuple[str, str]] = Counter()
-    for run, is_title in _iter_runs(prs):
+    for run, is_heading in _iter_runs(prs):
         name = run.font.name
         if name:
-            counts[(name, "heading" if is_title else "body")] += 1
+            counts[(name, "heading" if is_heading else "body")] += 1
     return [
         FontToken(name=name, role=role, frequency=n)
         for (name, role), n in counts.items()

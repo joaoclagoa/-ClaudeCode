@@ -66,14 +66,17 @@ PowerPoint (`.pptx`) file.
 
 ## Next Steps
 
-- [ ] Drop 3–5 source `.pptx` decks into `decks/source/` (mark the most
-      recent one as primary — see `src/config.py`)
+- [x] Drop 3–5 source `.pptx` decks into `decks/source/` (mark the most
+      recent one as primary — see `src/config.py`) — one primary deck
+      dropped so far (`Day_1_Presentation_Redesign_20260827_Light.pptx`);
+      more decks can still be added for a broader merge
 - [x] Implement `src/extract_tokens.py`: pull theme colors/fonts + observed
       run-level colors/fonts per deck
 - [x] Implement `src/analyze_tokens.py`: merge per-deck extractions into a
       single weighted palette + type scale
 - [ ] Run the extraction, review `design-system/tokens.json`, and give
-      explicit like/dislike feedback to refine it
+      explicit like/dislike feedback to refine it — extraction has run
+      and produced a first draft; awaiting like/dislike feedback
 - [ ] Generate the first batch of brand images (icons/textures/chart
       styling) into `assets/generated/`
 - [ ] Build `design-system/reference-canvas.dc.html` from the finalized

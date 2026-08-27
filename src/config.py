@@ -11,9 +11,7 @@ SOURCE_DIR = Path("decks/source")
 OUTPUT_DIR = Path("design-system")
 ASSETS_DIR = Path("assets/generated")
 
-# TODO: set to the filename (relative to SOURCE_DIR) of the current
-# reference deck, e.g. "2026-08-current-project.pptx"
-PRIMARY_DECK: str | None = None
+PRIMARY_DECK: str | None = "Day_1_Presentation_Redesign_20260827_Light.pptx"
 
 # How much more heavily the primary deck's tokens count vs. every other
 # deck in SOURCE_DIR when merging (see src/analyze_tokens.py).

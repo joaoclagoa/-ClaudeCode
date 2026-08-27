@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 import pytest
 from pptx import Presentation
 from pptx.dml.color import RGBColor
+from pptx.util import Inches, Pt
 
 import config
 from analyze_tokens import merge_deck_tokens, write_tokens
@@ -71,6 +72,29 @@ def test_extract_observed_colors_and_fonts_scan_runs():
     assert any(token.name == "Georgia" and token.role == "heading" for token in fonts)
 
 
+def test_extract_observed_fonts_uses_size_for_role_without_title_placeholder():
+    """Many real decks style headings via text boxes, not title placeholders."""
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[6])  # blank layout, no title
+    assert slide.shapes.title is None
+
+    heading_box = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(4), Inches(1))
+    heading_run = heading_box.text_frame.paragraphs[0].add_run()
+    heading_run.text = "Headline"
+    heading_run.font.size = Pt(32)
+    heading_run.font.name = "Archivo"
+
+    body_box = slide.shapes.add_textbox(Inches(1), Inches(2), Inches(4), Inches(1))
+    body_run = body_box.text_frame.paragraphs[0].add_run()
+    body_run.text = "Body copy"
+    body_run.font.size = Pt(14)
+    body_run.font.name = "IBM Plex Sans"
+
+    fonts = {(t.name, t.role) for t in extract_observed_fonts(prs)}
+    assert ("Archivo", "heading") in fonts
+    assert ("IBM Plex Sans", "body") in fonts
+
+
 def test_extract_deck_tokens_tags_source_decks(tmp_path):
     deck_path = tmp_path / "deck.pptx"
     _themed_deck().save(deck_path)
@@ -115,20 +139,37 @@ def test_merge_deck_tokens_weights_primary_deck_higher():
     assert merged.generated_from == ["primary.pptx", "other.pptx"]
 
 
-def test_merge_deck_tokens_falls_back_to_observed_when_no_theme():
+def test_merge_deck_tokens_falls_back_to_theme_when_no_observed():
     deck = DeckTokens(
-        deck_name="untheme.pptx",
+        deck_name="images-only.pptx",
         is_primary=False,
-        theme_colors=[],
-        theme_fonts=[],
-        observed_colors=[ColorToken(hex="#ABCDEF", frequency=2)],
-        observed_fonts=[FontToken(name="Georgia", role="body", frequency=2)],
+        theme_colors=[ColorToken(hex="#ABCDEF", frequency=2)],
+        theme_fonts=[FontToken(name="Georgia", role="body", frequency=2)],
+        observed_colors=[],
+        observed_fonts=[],
     )
 
     merged = merge_deck_tokens([deck])
 
     assert merged.palette[0].hex == "#ABCDEF"
     assert merged.type_scale[0].name == "Georgia"
+
+
+def test_merge_deck_tokens_prefers_observed_over_theme():
+    """Direct run formatting is the real design; theme is often an unused default."""
+    deck = DeckTokens(
+        deck_name="deck.pptx",
+        is_primary=False,
+        theme_colors=[ColorToken(hex="#4472C4", frequency=1)],
+        theme_fonts=[FontToken(name="Calibri", role="body", frequency=1)],
+        observed_colors=[ColorToken(hex="#044154", frequency=5)],
+        observed_fonts=[FontToken(name="IBM Plex Sans", role="body", frequency=5)],
+    )
+
+    merged = merge_deck_tokens([deck])
+
+    assert [t.hex for t in merged.palette] == ["#044154"]
+    assert [t.name for t in merged.type_scale] == ["IBM Plex Sans"]
 
 
 def test_extract_all_raises_without_source_decks(tmp_path, monkeypatch):

@@ -2,7 +2,11 @@
 
 The primary/reference deck (see config.PRIMARY_DECK) counts
 config.PRIMARY_WEIGHT times toward frequency; every other deck counts
-once. See ARCHITECTURE.md > Data Flows > Analysis.
+once. Per deck, observed (actually-applied) colors/fonts are preferred
+over the theme's color/font scheme, since many decks leave the theme at
+its unused template default and set every color/font directly on runs;
+theme data is only used as a fallback when a deck has no observed runs
+at all. See ARCHITECTURE.md > Data Flows > Analysis.
 """
 
 import json
@@ -19,7 +23,7 @@ def _deck_weight(deck: DeckTokens) -> int:
 def _merge_colors(decks: list[DeckTokens]) -> list[ColorToken]:
     merged: dict[str, ColorToken] = {}
     for deck in decks:
-        colors = deck.theme_colors or deck.observed_colors
+        colors = deck.observed_colors or deck.theme_colors
         weight = _deck_weight(deck)
         for token in colors:
             existing = merged.setdefault(
@@ -33,7 +37,7 @@ def _merge_colors(decks: list[DeckTokens]) -> list[ColorToken]:
 def _merge_fonts(decks: list[DeckTokens]) -> list[FontToken]:
     merged: dict[tuple[str, str], FontToken] = {}
     for deck in decks:
-        fonts = deck.theme_fonts or deck.observed_fonts
+        fonts = deck.observed_fonts or deck.theme_fonts
         weight = _deck_weight(deck)
         for token in fonts:
             key = (token.name, token.role)
