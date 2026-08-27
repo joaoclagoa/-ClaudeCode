@@ -1,19 +1,160 @@
-"""Minimal smoke test for token extraction.
+"""Tests for design token extraction and merging.
 
-TODO: replace with a real fixture deck under tests/fixtures/ once
-extract_tokens.py is implemented, and assert on actual extracted
-colors/fonts rather than just import success.
+Fixture decks are built in-memory with python-pptx rather than committed
+as binary files, since python-pptx's default template gives a
+deterministic theme to assert against.
 """
 
+import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
+import pytest
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+
+import config
+from analyze_tokens import merge_deck_tokens, write_tokens
+from extract_tokens import (
+    extract_all,
+    extract_deck_tokens,
+    extract_observed_colors,
+    extract_observed_fonts,
+    extract_theme_colors,
+    extract_theme_fonts,
+)
+from models import ColorToken, DeckTokens, DesignTokens, FontToken
+
+
+def _themed_deck() -> Presentation:
+    """A deck with only theme formatting — python-pptx's default template."""
+    prs = Presentation()
+    slide = prs.slides.add_slide(prs.slide_layouts[0])
+    slide.shapes.title.text = "Title"
+    return prs
+
+
+def _deck_with_explicit_run_formatting() -> Presentation:
+    """A deck where a run overrides theme color/font, for fallback scanning."""
+    prs = _themed_deck()
+    run = prs.slides[0].shapes.title.text_frame.paragraphs[0].runs[0]
+    run.font.color.rgb = RGBColor.from_string("FF00AA")
+    run.font.name = "Georgia"
+    return prs
+
 
 def test_models_import():
-    from models import ColorToken, DesignTokens, FontToken
-
     assert ColorToken(hex="#000000").hex == "#000000"
     assert FontToken(name="Arial", role="body").role == "body"
     assert DesignTokens(palette=[], type_scale=[], generated_from=[]).palette == []
+
+
+def test_extract_theme_colors_reads_clr_scheme():
+    colors = {token.hex for token in extract_theme_colors(_themed_deck())}
+    assert "#4F81BD" in colors  # accent1 in python-pptx's default template
+    assert "#FFFFFF" in colors  # lt1
+
+
+def test_extract_theme_fonts_reads_font_scheme():
+    fonts = extract_theme_fonts(_themed_deck())
+    roles = {token.role: token.name for token in fonts}
+    assert roles == {"heading": "Calibri", "body": "Calibri"}
+
+
+def test_extract_observed_colors_and_fonts_scan_runs():
+    prs = _deck_with_explicit_run_formatting()
+    colors = extract_observed_colors(prs)
+    fonts = extract_observed_fonts(prs)
+    assert any(token.hex == "#FF00AA" for token in colors)
+    assert any(token.name == "Georgia" and token.role == "heading" for token in fonts)
+
+
+def test_extract_deck_tokens_tags_source_decks(tmp_path):
+    deck_path = tmp_path / "deck.pptx"
+    _themed_deck().save(deck_path)
+
+    deck_tokens = extract_deck_tokens(deck_path, is_primary=True)
+
+    assert deck_tokens.deck_name == "deck.pptx"
+    assert deck_tokens.is_primary is True
+    assert all(
+        token.source_decks == ["deck.pptx"] for token in deck_tokens.theme_colors
+    )
+
+
+def test_merge_deck_tokens_weights_primary_deck_higher():
+    primary = DeckTokens(
+        deck_name="primary.pptx",
+        is_primary=True,
+        theme_colors=[ColorToken(hex="#111111", frequency=1)],
+        theme_fonts=[],
+        observed_colors=[],
+        observed_fonts=[],
+    )
+    other = DeckTokens(
+        deck_name="other.pptx",
+        is_primary=False,
+        theme_colors=[
+            ColorToken(hex="#111111", frequency=1),
+            ColorToken(hex="#222222", frequency=1),
+        ],
+        theme_fonts=[],
+        observed_colors=[],
+        observed_fonts=[],
+    )
+
+    merged = merge_deck_tokens([primary, other])
+
+    by_hex = {token.hex: token for token in merged.palette}
+    # primary weighted 3x (default PRIMARY_WEIGHT) + 1 from other = 4
+    assert by_hex["#111111"].frequency == 4
+    assert by_hex["#222222"].frequency == 1
+    assert merged.palette[0].hex == "#111111"  # sorted by frequency, descending
+    assert merged.generated_from == ["primary.pptx", "other.pptx"]
+
+
+def test_merge_deck_tokens_falls_back_to_observed_when_no_theme():
+    deck = DeckTokens(
+        deck_name="untheme.pptx",
+        is_primary=False,
+        theme_colors=[],
+        theme_fonts=[],
+        observed_colors=[ColorToken(hex="#ABCDEF", frequency=2)],
+        observed_fonts=[FontToken(name="Georgia", role="body", frequency=2)],
+    )
+
+    merged = merge_deck_tokens([deck])
+
+    assert merged.palette[0].hex == "#ABCDEF"
+    assert merged.type_scale[0].name == "Georgia"
+
+
+def test_extract_all_raises_without_source_decks(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "SOURCE_DIR", tmp_path)
+
+    with pytest.raises(FileNotFoundError):
+        extract_all()
+
+
+def test_end_to_end_pipeline_writes_tokens_json(tmp_path, monkeypatch):
+    source_dir = tmp_path / "source"
+    output_dir = tmp_path / "design-system"
+    source_dir.mkdir()
+    _themed_deck().save(source_dir / "primary.pptx")
+    _deck_with_explicit_run_formatting().save(source_dir / "secondary.pptx")
+
+    monkeypatch.setattr(config, "SOURCE_DIR", source_dir)
+    monkeypatch.setattr(config, "OUTPUT_DIR", output_dir)
+    monkeypatch.setattr(config, "PRIMARY_DECK", "primary.pptx")
+
+    deck_tokens = extract_all()
+    design_tokens = merge_deck_tokens(deck_tokens)
+    write_tokens(design_tokens)
+
+    out_path = output_dir / "tokens.json"
+    assert out_path.exists()
+    written = json.loads(out_path.read_text())
+    assert written["generated_from"] == ["primary.pptx", "secondary.pptx"]
+    assert any(c["hex"] == "#4F81BD" for c in written["palette"])

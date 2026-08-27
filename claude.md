@@ -68,9 +68,9 @@ PowerPoint (`.pptx`) file.
 
 - [ ] Drop 3–5 source `.pptx` decks into `decks/source/` (mark the most
       recent one as primary — see `src/config.py`)
-- [ ] Implement `src/extract_tokens.py`: pull theme colors/fonts + observed
+- [x] Implement `src/extract_tokens.py`: pull theme colors/fonts + observed
       run-level colors/fonts per deck
-- [ ] Implement `src/analyze_tokens.py`: merge per-deck extractions into a
+- [x] Implement `src/analyze_tokens.py`: merge per-deck extractions into a
       single weighted palette + type scale
 - [ ] Run the extraction, review `design-system/tokens.json`, and give
       explicit like/dislike feedback to refine it

@@ -6,28 +6,55 @@ once. See ARCHITECTURE.md > Data Flows > Analysis.
 """
 
 import json
+from dataclasses import asdict
 
-from config import OUTPUT_DIR, PRIMARY_WEIGHT
-from models import DeckTokens, DesignTokens
+import config
+from models import ColorToken, DeckTokens, DesignTokens, FontToken
+
+
+def _deck_weight(deck: DeckTokens) -> int:
+    return config.PRIMARY_WEIGHT if deck.is_primary else 1
+
+
+def _merge_colors(decks: list[DeckTokens]) -> list[ColorToken]:
+    merged: dict[str, ColorToken] = {}
+    for deck in decks:
+        colors = deck.theme_colors or deck.observed_colors
+        weight = _deck_weight(deck)
+        for token in colors:
+            existing = merged.setdefault(
+                token.hex, ColorToken(hex=token.hex, frequency=0, source_decks=[])
+            )
+            existing.frequency += token.frequency * weight
+            existing.source_decks.append(deck.deck_name)
+    return sorted(merged.values(), key=lambda t: t.frequency, reverse=True)
+
+
+def _merge_fonts(decks: list[DeckTokens]) -> list[FontToken]:
+    merged: dict[tuple[str, str], FontToken] = {}
+    for deck in decks:
+        fonts = deck.theme_fonts or deck.observed_fonts
+        weight = _deck_weight(deck)
+        for token in fonts:
+            key = (token.name, token.role)
+            existing = merged.setdefault(
+                key, FontToken(name=token.name, role=token.role, frequency=0, source_decks=[])
+            )
+            existing.frequency += token.frequency * weight
+            existing.source_decks.append(deck.deck_name)
+    return sorted(merged.values(), key=lambda t: t.frequency, reverse=True)
 
 
 def merge_deck_tokens(decks: list[DeckTokens]) -> DesignTokens:
-    # TODO: combine theme_colors (falling back to observed_colors when a
-    # deck has no theme) across all decks, weighting each deck's counts
-    # by PRIMARY_WEIGHT if deck.is_primary else 1, then sort by frequency
-    # to produce the final palette. Same approach for fonts -> type_scale.
-    raise NotImplementedError
+    return DesignTokens(
+        palette=_merge_colors(decks),
+        type_scale=_merge_fonts(decks),
+        generated_from=[deck.deck_name for deck in decks],
+    )
 
 
 def write_tokens(tokens: DesignTokens) -> None:
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    out_path = OUTPUT_DIR / "tokens.json"
-    # TODO: serialize DesignTokens (dataclasses) to tokens.json
+    config.OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    out_path = config.OUTPUT_DIR / "tokens.json"
     with out_path.open("w") as f:
-        json.dump({}, f, indent=2)  # placeholder
-
-
-if __name__ == "__main__":
-    # TODO: called from extract_tokens.py main, or standalone against
-    # already-extracted deck data.
-    raise NotImplementedError
+        json.dump(asdict(tokens), f, indent=2)
